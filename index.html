@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Privacy Policy - Red Alert Tap</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    :root{
+      /* Red Alert Tap — Dark Neon Theme (matches your UI) */
+      --bg:#07070a;
+      --bg2:#0b0b10;
+
+      --card:#0f0f16;
+      --stroke: rgba(255,255,255,.12);
+
+      --title:#ffffff;
+      --text: rgba(255,255,255,.86);
+      --muted: rgba(255,255,255,.62);
+
+      --red:#ff2b2b;
+      --red2:#ff4d4d;
+
+      --green:#28ff4a;
+      --green2:#00d84a;
+
+      --cyan:#00e5ff;
+      --yellow:#ffd24a;
+
+      --shadow: 0 22px 60px rgba(0,0,0,.55);
+      --radius: 20px;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 520px at 20% 10%, rgba(40,255,74,.14), transparent 60%),
+        radial-gradient(900px 520px at 85% 10%, rgba(255,43,43,.18), transparent 55%),
+        radial-gradient(900px 520px at 50% 115%, rgba(0,229,255,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    }
+
+    .container{
+      max-width: 980px;
+      margin: auto;
+      padding: 26px 14px 44px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--stroke);
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+
+    .brand h1{
+      margin:0;
+      font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+      font-weight: 950;
+      letter-spacing:.6px;
+      line-height:1.05;
+      text-transform: uppercase;
+    }
+
+    .brand h1 .red{ color: var(--red); }
+    .brand h1 .white{ color: #fff; }
+
+    .brand .sub{
+      font-size:.95rem;
+      font-weight:800;
+      color: rgba(255,255,255,.82);
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+      justify-content:flex-end;
+    }
+
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:#fff;
+      font-size: .92rem;
+      font-weight: 800;
+      white-space:nowrap;
+    }
+
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(40,255,74,.14);
+    }
+
+    .panel{
+      margin-top: 16px;
+      border-radius: 24px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .panel-head{
+      padding: 18px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+      color:#fff;
+    }
+
+    .panel-head .title{
+      margin:0;
+      font-size: 1.05rem;
+      font-weight: 950;
+      letter-spacing:.2px;
+    }
+
+    .panel-head .date{
+      color: rgba(255,255,255,.75);
+      font-size: .92rem;
+      font-weight: 800;
+    }
+
+    .panel-body{
+      padding: 18px;
+      background: rgba(15,15,22,.92);
+    }
+
+    .lead{
+      margin: 0 0 12px;
+      font-weight: 650;
+      color: rgba(255,255,255,.88);
+    }
+
+    .rules{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      margin: 14px 0 18px;
+    }
+
+    .pill{
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      font-weight: 850;
+      color:#fff;
+    }
+    .pill.green{
+      border-color: rgba(40,255,74,.25);
+      box-shadow: 0 0 0 4px rgba(40,255,74,.08) inset;
+    }
+    .pill.red{
+      border-color: rgba(255,43,43,.25);
+      box-shadow: 0 0 0 4px rgba(255,43,43,.08) inset;
+    }
+
+    .summary{
+      border-left: 4px solid var(--green);
+      background: rgba(40,255,74,.08);
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin: 14px 0 18px;
+      color: rgba(255,255,255,.88);
+    }
+
+    .section-title{
+      margin: 18px 0 8px;
+      font-weight: 950;
+      font-size: 1.05rem;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#fff;
+    }
+
+    .section-title::before{
+      content:"";
+      width:10px;height:10px;border-radius:3px;
+      background: linear-gradient(180deg, var(--green) 0%, var(--green2) 100%);
+      box-shadow: 0 0 0 4px rgba(40,255,74,.10);
+    }
+
+    p, li{
+      line-height: 1.85;
+      margin: 0 0 12px;
+      color: rgba(255,255,255,.82);
+    }
+
+    ul{
+      padding-left: 18px;
+      margin: 0 0 10px;
+    }
+
+    a{ color: var(--cyan); }
+
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: 18px 0;
+    }
+
+    footer{
+      text-align:center;
+      margin-top: 16px;
+      color: rgba(255,255,255,.70);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .highlight-red{ color: var(--red2); font-weight: 900; }
+    .highlight-green{ color: var(--green); font-weight: 900; }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <div class="topbar">
+      <div class="brand">
+        <h1>
+          <span class="red">RED ALERT</span> <span class="white">TAP</span>
+        </h1>
+        <div class="sub">Privacy Policy</div>
+      </div>
+
+      <div class="chips">
+        <div class="chip"><span class="dot"></span> Offline gameplay</div>
+        <div class="chip"><span class="dot"></span> No account required</div>
+        <div class="chip"><span class="dot"></span> Local data only</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <p class="title">Privacy Policy for Red Alert Tap</p>
+        <p class="date">Effective date: 2026-01-01</p>
+      </div>
+
+      <div class="panel-body">
+        <p class="lead">
+          <strong>Red Alert Tap</strong> is a reflex-based tapping game where you score by tapping
+          <span class="highlight-green">green</span> shapes and avoid <span class="highlight-red">red</span> shapes.
+        </p>
+
+        <div class="rules" aria-hidden="true">
+          <div class="pill green">Tap the GREEN ✔</div>
+          <div class="pill red">Avoid the RED ✖</div>
+        </div>
+
+        <div class="summary">
+          <strong>Summary:</strong> We do not collect personal information. Any game data (like high score and settings)
+          is stored <strong>only on your device</strong>.
+        </div>
+
+        <div class="section-title">1. Information We Collect</div>
+        <p>
+          <strong>Red Alert Tap</strong> does not collect, store, or share personal information such as your name,
+          email address, phone number, precise location, contacts, or photos.
+        </p>
+
+        <div class="section-title">2. Local Game Data</div>
+        <p>
+          The game may save the following information <strong>locally on your device</strong> to improve your experience:
+        </p>
+        <ul>
+          <li>High score / best score</li>
+          <li>Selected mode (Classic / Hardcore / Kids)</li>
+          <li>Game preferences (sound, vibration, difficulty settings if added)</li>
+        </ul>
+
+        <div class="section-title">3. Third-Party Services</div>
+        <p>
+          By default, Red Alert Tap does not use analytics or tracking SDKs.
+          If you add a third-party service in a future version (for example, crash reporting or analytics),
+          it will follow the provider’s privacy policy.
+        </p>
+
+        <div class="section-title">4. Advertisements</div>
+        <p>
+          Some versions of the app may display advertisements. Any data used to serve ads (if applicable)
+          is handled by the ad network/provider under their own privacy policies.
+        </p>
+
+        <div class="section-title">5. Children’s Privacy</div>
+        <p>
+          Red Alert Tap does not knowingly collect personal data from children under 13.
+          If you believe a child has provided personal data, please contact the developer to request deletion.
+        </p>
+
+        <div class="section-title">6. Changes to This Policy</div>
+        <p>
+          We may update this Privacy Policy from time to time. Updates will be posted on this page with a revised
+          effective date.
+        </p>
+
+        <div class="section-title">7. Contact</div>
+        <p>
+          For privacy-related questions, please contact the developer via the app store listing or the support email
+          shown in the app listing.
+        </p>
+
+        <div class="divider"></div>
+
+        <p style="margin:0;color:rgba(255,255,255,.70);font-weight:800;">
+          Tip: Replace the effective date and contact text to match your Play Store listing.
+        </p>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Red Alert Tap. All rights reserved.
+    </footer>
+
+  </div>
+</body>
+</html>
